@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>贵州稻花鱼田智慧生态农业 | 千年共生·智慧传承</title>
+  <!-- Tailwind + 字体 + 图标库 + Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .font-shufa {
+        font-family: "江西拙楷", "STSong", "KaiTi", "楷体", serif;
+      }
+      .divider-wave {
+        background: repeating-linear-gradient(90deg, #4C8C4A 0px, #4C8C4A 6px, #E8EDE4 6px, #E8EDE4 18px);
+        height: 4px;
+        width: 80px;
+        margin: 0 auto;
+        border-radius: 4px;
+      }
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+      }
+      .bg-blur {
+        backdrop-filter: blur(12px);
+        background-color: rgba(255, 255, 255, 0.85);
+      }
+      .stat-number {
+        font-feature-settings: "tnum";
+        font-variant-numeric: tabular-nums;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #E8EDE4;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4C8C4A;
+        border-radius: 8px;
+      }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rice: '#4C8C4A',
+            scale: '#E8EDE4',
+            earth: '#8B5A2B',
+            indigo: '#1E3A5F',
+            'golden': '#D9A13B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Source Han Sans CN', 'system-ui', 'sans-serif'],
+            shufa: ['江西拙楷', 'STSong', 'KaiTi', 'serif']
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-mask {
+      background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,30,20,0.65) 100%);
+    }
+    .stat-number {
+      font-weight: 700;
+    }
+    img {
+      object-fit: cover;
+    }
+    .gallery-img {
+      transition: transform 0.4s ease, box-shadow 0.3s;
+    }
+    .gallery-img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.2);
+    }
+    /* 新增：底部装饰图片动画微光 */
+    .hero-bottom-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z' fill='%23fef9e6' fill-opacity='0.25'%3E%3C/path%3E%3Cpath d='M0,96L48,101.3C96,107,192,117,288,112C384,107,480,85,576,80C672,75,768,85,864,96C960,107,1056,117,1152,112C1248,107,1344,85,1392,74.7L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z' fill='%23e5d9b2' fill-opacity='0.2'%3E%3C/path%3E%3Ccircle cx='200' cy='88' r='4' fill='%23ffd966' fill-opacity='0.6'/%3E%3Ccircle cx='450' cy='72' r='3' fill='%23ffd966' fill-opacity='0.5'/%3E%3Ccircle cx='780' cy='95' r='5' fill='%23ffd966' fill-opacity='0.5'/%3E%3Ccircle cx='1050' cy='68' r='3.5' fill='%23ffd966' fill-opacity='0.6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: 100% auto;
+      pointer-events: none;
+    }
+    /* 手机端微调 */
+    @media (max-width: 640px) {
+      .hero-bottom-bg {
+        background-size: 150% auto;
+        height: 70px;
+      }
+    }
+  </style>
+<base target="_blank">
+</head>
+<body class="bg-scale text-gray-800 font-sans antialiased scroll-smooth">
+
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+  <div class="container mx-auto px-4 lg:px-8 py-3 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 group">
+      <div class="text-white font-shufa text-2xl lg:text-3xl tracking-wide transition-all duration-300" id="logoText">贵州稻花鱼田</div>
+      <i class="fa fa-leaf text-white text-xl opacity-80 group-hover:rotate-12 transition"></i>
+    </a>
+    <nav class="hidden md:flex gap-7 text-white text-base font-medium" id="navLinks">
+      <a href="#home" class="hover:text-rice transition-colors duration-200">首页</a>
+      <a href="#about" class="hover:text-rice transition-colors">关于我们</a>
+      <a href="#tech" class="hover:text-rice transition-colors">智慧农业</a>
+      <a href="#shop" class="hover:text-rice transition-colors">产品商城</a>
+      <a href="#travel" class="hover:text-rice transition-colors">文旅体验</a>
+      <a href="#stay" class="hover:text-rice transition-colors">住宿餐饮</a>
+      <a href="#news" class="hover:text-rice transition-colors">品牌动态</a>
+      <a href="#contact" class="hover:text-rice transition-colors">合作联系</a>
+    </nav>
+    <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none transition-colors">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-lg shadow-xl border-t border-gray-100">
+    <div class="container mx-auto px-5 py-5 flex flex-col gap-3">
+      <a href="#home" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">首页</a>
+      <a href="#about" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">关于我们</a>
+      <a href="#tech" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">智慧农业</a>
+      <a href="#shop" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">产品商城</a>
+      <a href="#travel" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">文旅体验</a>
+      <a href="#stay" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">住宿餐饮</a>
+      <a href="#news" class="py-3 px-2 text-gray-700 font-medium border-b border-gray-100 hover:text-rice transition">品牌动态</a>
+      <a href="#contact" class="py-3 px-2 text-gray-700 font-medium hover:text-rice transition">合作联系</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. 首页板块 (视频背景 + 新增底部背景图片装饰) -->
+<section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute w-full h-full object-cover">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-rice-field-in-the-morning-fog-4450-large.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 hero-mask"></div>
+  <!-- 新增底部背景图片装饰：金色稻田/波浪剪影，为“千年共生”增添生态意境 -->
+  <div class="hero-bottom-bg absolute bottom-0 left-0 w-full h-28 sm:h-32 z-[5]"></div>
+  <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto animate-fade-up">
+    <h1 class="font-shufa text-[clamp(2.8rem,7vw,5.5rem)] mb-5 drop-shadow-2xl tracking-wide">千年共生·智慧传承</h1>
+    <p class="text-[clamp(1.2rem,3vw,2rem)] mb-8 font-light">贵州稻花鱼田智慧生态农业</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#about" class="bg-rice hover:bg-rice/90 text-white px-8 py-3 rounded-full text-lg transition-all shadow-lg inline-flex items-center justify-center gap-2">探索品牌 <i class="fa fa-arrow-down"></i></a>
+      <a href="#shop" class="bg-transparent border-2 border-white hover:bg-white/20 text-white px-8 py-3 rounded-full text-lg transition-all">优选产品</a>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <i class="fa fa-angle-down text-white text-3xl opacity-80"></i>
+  </div>
+</section>
+
+<!-- 数据统计 + 动态数字动画 -->
+<section class="py-16 bg-white relative">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="p-4 rounded-2xl transition-all"><div class="text-rice text-4xl lg:text-5xl font-bold mb-2 stat-number" data-target="68">0</div><p class="text-gray-600 text-sm lg:text-base">亩产值提升(%)</p></div>
+      <div class="p-4 rounded-2xl"><div class="text-rice text-4xl lg:text-5xl font-bold mb-2 stat-number" data-target="1200">0</div><p class="text-gray-600">合作农户数</p></div>
+      <div class="p-4 rounded-2xl"><div class="text-rice text-4xl lg:text-5xl font-bold mb-2 stat-number" data-target="5000">0</div><p class="text-gray-600">智慧覆盖(亩)</p></div>
+      <div class="p-4 rounded-2xl"><div class="text-rice text-4xl lg:text-5xl font-bold mb-2 stat-number" data-target="98">0</div><p class="text-gray-600">游客满意度(%)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 快捷入口 · 特色体验（为稻花鱼增添双图标，呼应鱼稻共生） -->
+<section class="py-12 bg-scale">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-10"><h2 class="font-shufa text-3xl md:text-4xl text-indigo">特色体验</h2><div class="divider-wave mt-3"></div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- 稻花鱼卡片：优化图标区，增加稻穗/叶片图标，凸显鱼米共生 -->
+      <div class="bg-white rounded-2xl p-6 text-center card-hover shadow-sm">
+        <div class="flex justify-center gap-3 mb-4">
+          <i class="fa fa-fish text-rice text-4xl"></i>
+          <i class="fa fa-leaf text-rice text-4xl"></i>
+        </div>
+        <h3 class="font-shufa text-xl mb-1">稻花鱼</h3>
+        <p class="text-gray-500 text-sm">生态鲜品·活水滋养</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center card-hover shadow-sm"><i class="fa fa-leaf text-rice text-4xl mb-4"></i><h3 class="font-shufa text-xl mb-1">香禾糯</h3><p class="text-gray-500 text-sm">原生稻米·贡品级</p></div>
+      <div class="bg-white rounded-2xl p-6 text-center card-hover shadow-sm"><i class="fa fa-graduation-cap text-rice text-4xl mb-4"></i><h3 class="font-shufa text-xl mb-1">研学体验</h3><p class="text-gray-500 text-sm">非遗农耕课堂</p></div>
+      <div class="bg-white rounded-2xl p-6 text-center card-hover shadow-sm"><i class="fa fa-home text-rice text-4xl mb-4"></i><h3 class="font-shufa text-xl mb-1">田园民宿</h3><p class="text-gray-500 text-sm">推窗见梯田</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 2. 关于我们 (新增荣誉实景照片) -->
+<section id="about" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">关于我们</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600 mt-4 max-w-2xl mx-auto">品牌故事与生态智慧 · 传承千年稻渔共生系统</p></div>
+    <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+      <div class="order-2 md:order-1"><h3 class="font-shufa text-2xl text-rice mb-4 flex items-center gap-2"><i class="fa fa-tree"></i> 品牌起源</h3><p class="text-gray-700 mb-4 leading-relaxed">贵州稻花鱼田是全球重要农业文化遗产（GIAHS），拥有上千年稻渔共生历史。"鱼养稻，稻护鱼"形成天然生态循环，是中国传统农耕智慧的活态传承。</p><p class="text-gray-700 leading-relaxed">我们以科技赋能传统农业，守护生态底线，助力乡村振兴，让千年农耕文明在数字时代焕发新生，每一粒米、每一尾鱼都饱含自然馈赠与科技关怀。</p></div>
+      <div class="order-1 md:order-2 rounded-2xl overflow-hidden shadow-2xl"><img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/8a380b493d18d5ba941423d60b86623ed6433541.jpg" alt="贵州加榜梯田航拍" class="w-full h-80 object-cover hover:scale-105 transition duration-700"></div>
+    </div>
+    <div class="bg-gradient-to-br from-scale to-white p-8 rounded-3xl shadow-md">
+      <h3 class="font-shufa text-2xl text-center mb-8 text-indigo">我们的使命</h3>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div class="p-4 rounded-xl hover:bg-white/60 transition"><i class="fa fa-hand-peace-o text-rice text-3xl mb-3"></i><h4 class="font-shufa text-lg mb-2">乡村振兴</h4><p class="text-sm text-gray-600">带动1200+农户增收，共建美丽乡村样板</p></div>
+        <div class="p-4 rounded-xl hover:bg-white/60 transition"><i class="fa fa-microchip text-rice text-3xl mb-3"></i><h4 class="font-shufa text-lg mb-2">智慧农业</h4><p class="text-sm text-gray-600">物联网+大数据，精准管理生态农田</p></div>
+        <div class="p-4 rounded-xl hover:bg-white/60 transition"><i class="fa fa-university text-rice text-3xl mb-3"></i><h4 class="font-shufa text-lg mb-2">文化保护</h4><p class="text-sm text-gray-600">传承非遗农耕文明与少数民族文化</p></div>
+      </div>
+    </div>
+    
+    <!-- 新增：荣誉实景照片墙 (增加实拍照片) -->
+    <div class="mt-16">
+      <h3 class="font-shufa text-2xl text-center mb-6">荣誉与权威背书 · 生态基地实景</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden transition hover:shadow-xl"><img src="https://kimi-web-img.moonshot.cn/img/union.china.com.cn/864fc50205df956055619ca8de1e60920f587f9e.jpg" alt="稻花鱼丰收节实景" class="w-full h-48 object-cover"><div class="p-3 text-center text-sm font-medium text-gray-700">🌾 GIAHS 全球重要农业文化遗产认证</div></div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden transition hover:shadow-xl"><img src="https://kimi-web-img.moonshot.cn/img/society.people.com.cn/f5ed7edda48f2712b4a3ccddbb0c0989a69f589d.jpg" alt="贵州黎平千牛同耕" class="w-full h-48 object-cover"><div class="p-3 text-center text-sm font-medium text-gray-700">🔬 中国科学院 · 稻鱼共生科研基地</div></div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden transition hover:shadow-xl"><img src="https://kimi-web-img.moonshot.cn/img/www.cnsphoto.com/2a9effa1178d4eb41a6496bac587e06cd5864022.do" alt="苗寨开耕节农耕文化" class="w-full h-48 object-cover"><div class="p-3 text-center text-sm font-medium text-gray-700">🌍 FAO 联合国粮农组织示范项目</div></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 mt-2">
+        <div class="bg-white shadow-md rounded-xl px-5 py-3 flex items-center gap-2"><i class="fa fa-globe text-rice"></i><span class="font-medium">GIAHS 全球遗产</span></div>
+        <div class="bg-white shadow-md rounded-xl px-5 py-3 flex items-center gap-2"><i class="fa fa-flask text-rice"></i><span>中科院合作基地</span></div>
+        <div class="bg-white shadow-md rounded-xl px-5 py-3 flex items-center gap-2"><i class="fa fa-university text-rice"></i><span>FAO 联合国粮农</span></div>
+        <div class="bg-white shadow-md rounded-xl px-5 py-3 flex items-center gap-2"><i class="fa fa-check-circle text-rice"></i><span>政府示范项目</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 3. 智慧农业 -->
+<section id="tech" class="py-20 bg-scale">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">智慧农业</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600 mt-3">科技守护生态 · 数据赋能农耕</p></div>
+    <div class="grid md:grid-cols-2 gap-12 mb-16 items-center">
+      <div class="order-2 md:order-1"><h3 class="font-shufa text-2xl text-rice mb-5">物联网监测系统</h3><ul class="space-y-4 text-gray-700"><li class="flex items-start gap-3"><i class="fa fa-video-camera text-rice mt-1 text-xl"></i><span>水下摄像头实时监控稻花鱼生长状态及摄食行为</span></li><li class="flex items-start gap-3"><i class="fa fa-cloud text-rice mt-1 text-xl"></i><span>智能气象站采集温湿度、光照、降雨量数据</span></li><li class="flex items-start gap-3"><i class="fa fa-tint text-rice mt-1 text-xl"></i><span>水质传感器监测水温、溶氧量、PH值，异常自动预警</span></li><li class="flex items-start gap-3"><i class="fa fa-qrcode text-rice mt-1 text-xl"></i><span>全流程数字化溯源，扫码了解产品从稻田到餐桌的旅程</span></li></ul></div>
+      <div class="order-1 md:order-2"><img src="https://kimi-web-img.moonshot.cn/img/www.d1ae.com/03918c3807eb5c6aa8e58af7c4c9c2c724b23f8a.jpg" alt="智慧农业物联网监测设备" class="rounded-2xl shadow-2xl w-full h-64 object-cover"></div>
+    </div>
+    <div class="bg-white rounded-2xl p-6 shadow-xl border border-gray-100"><h3 class="font-shufa text-2xl mb-2 text-center">🌾 农田生态数据看板</h3><p class="text-center text-gray-500 text-sm mb-6">基于实时监测的动态曲线</p><div class="h-72"><canvas id="dataChart"></canvas></div></div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 4. 产品商城 -->
+<section id="shop" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">产品商城</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600">原生生态 · 地理标志 · 有机认证</p></div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-scale rounded-2xl overflow-hidden card-hover shadow-md"><div class="relative h-64 overflow-hidden"><img src="https://kimi-web-img.moonshot.cn/img/pica.zhimg.com/faab0c9aae4f89d42b39b604fab836428c257077.jpg" alt="生态稻花鱼" class="w-full h-full object-cover transition hover:scale-110 duration-500"><div class="absolute top-3 right-3 bg-rice text-white text-xs px-3 py-1 rounded-full shadow">地理标志</div></div><div class="p-5"><h3 class="font-shufa text-xl mb-2">生态稻花鱼</h3><p class="text-gray-600 text-sm mb-3">鲜活/冷冻可选，稻田原生养殖，肉质鲜嫩</p><div class="flex justify-between items-center"><span class="text-rice font-bold text-xl">¥88 <span class="text-sm font-normal">/ 份</span></span><button class="bg-rice/15 hover:bg-rice/30 text-rice px-4 py-2 rounded-full text-sm transition font-medium">立即购买</button></div></div></div>
+      <div class="bg-scale rounded-2xl overflow-hidden card-hover shadow-md"><div class="relative h-64 overflow-hidden"><img src="https://kimi-web-img.moonshot.cn/img/img.alicdn.com/bb73abec22a97f58cafe8f193426e11997cc2f68.jpg" alt="香禾糯大米" class="w-full h-full object-cover transition hover:scale-110 duration-500"><div class="absolute top-3 right-3 bg-indigo text-white text-xs px-3 py-1 rounded-full shadow">有机认证</div></div><div class="p-5"><h3 class="font-shufa text-xl mb-2">香禾糯大米</h3><p class="text-gray-600 text-sm mb-3">梯田种植，软糯清香，古法碾米</p><div class="flex justify-between items-center"><span class="text-rice font-bold text-xl">¥58 <span class="text-sm font-normal">/ 2.5kg</span></span><button class="bg-rice/15 hover:bg-rice/30 text-rice px-4 py-2 rounded-full text-sm transition font-medium">立即购买</button></div></div></div>
+      <div class="bg-scale rounded-2xl overflow-hidden card-hover shadow-md"><div class="relative h-64 overflow-hidden"><img src="https://kimi-web-img.moonshot.cn/img/p5.itc.cn/1c5abd56ccc7cdecc23b0ca6122598ac2cdf1ac0.jpeg" alt="丰收礼盒-酸汤鱼" class="w-full h-full object-cover transition hover:scale-110 duration-500"></div><div class="p-5"><h3 class="font-shufa text-xl mb-2">丰收礼盒套装</h3><p class="text-gray-600 text-sm mb-3">稻花鱼+香禾糯+苗绣文创礼盒</p><div class="flex justify-between items-center"><span class="text-rice font-bold text-xl">¥198 <span class="text-sm font-normal">/ 盒</span></span><button class="bg-rice/15 hover:bg-rice/30 text-rice px-4 py-2 rounded-full text-sm transition font-medium">立即购买</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 5. 文旅体验 (新增游客精彩瞬间照片墙) -->
+<section id="travel" class="py-20 bg-scale">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">文旅体验</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600">沉浸式农耕文化 · 亲近自然田园</p></div>
+    <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="bg-white rounded-2xl p-5 card-hover"><img src="https://kimi-web-img.moonshot.cn/img/imgkepu.gmw.cn/bf840d50f7eb0cb617765ac0eaafa8d359d4b445.png" alt="稻田捕鱼体验" class="rounded-xl mb-4 h-48 w-full object-cover"><h3 class="font-shufa text-xl mb-2">稻田捕鱼</h3><p class="text-gray-600 mb-3 text-sm">赤脚下田，亲手捕捉生态稻花鱼</p><div class="flex justify-between"><span class="text-rice font-bold">¥128 / 人</span><button class="text-earth hover:text-rice transition">立即预约 →</button></div></div>
+      <div class="bg-white rounded-2xl p-5 card-hover"><img src="https://kimi-web-img.moonshot.cn/img/fsnewsres.foshanplus.com/784534bb64cd866307119651abd8fc06fb033a68.jpg" alt="梯田插秧体验" class="rounded-xl mb-4 h-48 w-full object-cover"><h3 class="font-shufa text-xl mb-2">梯田插秧</h3><p class="text-gray-600 mb-3 text-sm">学习传统插秧技艺，感受农耕辛劳与喜悦</p><div class="flex justify-between"><span class="text-rice font-bold">¥98 / 人</span><button class="text-earth hover:text-rice transition">立即预约 →</button></div></div>
+      <div class="bg-white rounded-2xl p-5 card-hover"><img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/498ca0580dcdbef9fcc18706b77e2a52d17e4414.jpg" alt="苗族长桌宴" class="rounded-xl mb-4 h-48 w-full object-cover"><h3 class="font-shufa text-xl mb-2">民族长桌宴</h3><p class="text-gray-600 mb-3 text-sm">酸汤鱼、糯米饭、稻花鱼，地道风味</p><div class="flex justify-between"><span class="text-rice font-bold">¥168 / 人</span><button class="text-earth hover:text-rice transition">立即预约 →</button></div></div>
+    </div>
+    
+    <!-- 新增：游客随手拍照片墙 -->
+    <div class="mt-4">
+      <h3 class="font-shufa text-2xl text-center mb-6 text-indigo">📸 游客精彩瞬间 · 稻田里的笑容</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <img src="https://kimi-web-img.moonshot.cn/img/www.news.cn/0230287b7d5f3be9aa82fdb5744afe725973e6aa.jpg" alt="贵州腊利梯田风光" class="rounded-2xl w-full h-48 object-cover shadow-md gallery-img">
+        <img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/726ecbddea316887f4ca7ef31d4fadafaabc0fd8.jpg" alt="加榜梯田航拍" class="rounded-2xl w-full h-48 object-cover shadow-md gallery-img">
+        <img src="https://kimi-web-img.moonshot.cn/img/dimg04.c-ctrip.com/1e644e2d2d675640b0ac17fcdff9288af3e54b07.jpg" alt="从江加榜梯田民宿" class="rounded-2xl w-full h-48 object-cover shadow-md gallery-img">
+        <img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/a57141958fd5fa70a6cceec5d7b105ca7474f677.jpg" alt="贵州酸汤鱼美食" class="rounded-2xl w-full h-48 object-cover shadow-md gallery-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 6. 住宿餐饮 + 新增环境实景照片 -->
+<section id="stay" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">住宿餐饮</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600">田园栖居 · 在地美食</p></div>
+    <div class="grid md:grid-cols-2 gap-10 mb-16">
+      <div class="bg-scale rounded-2xl overflow-hidden card-hover shadow-lg"><img src="https://kimi-web-img.moonshot.cn/img/dimg04.c-ctrip.com/3d0fd251a5853e0d6eaa276f5806f307fff60b71.jpg" alt="梯田观景民宿" class="h-64 w-full object-cover"><div class="p-6"><h3 class="font-shufa text-2xl mb-2">稻香民宿 · 云上梯田</h3><p class="text-gray-700 mb-4">推窗见梯田，卧听蛙鸣声，配备现代化设施与原生态体验</p><button class="bg-rice text-white px-6 py-2 rounded-full shadow-md hover:bg-rice/90 transition">立即预订</button></div></div>
+      <div class="bg-scale rounded-2xl overflow-hidden card-hover shadow-lg"><img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/a57141958fd5fa70a6cceec5d7b105ca7474f677.jpg" alt="稻鱼主题宴-酸汤鱼" class="h-64 w-full object-cover"><div class="p-6"><h3 class="font-shufa text-2xl mb-2">稻鱼主题宴</h3><p class="text-gray-700 mb-4">稻田鱼、梯田蔬菜、苗家酸汤，山野珍馐，主厨定制</p><button class="bg-earth text-white px-6 py-2 rounded-full shadow-md hover:bg-earth/90 transition">预订餐位</button></div></div>
+    </div>
+    <!-- 新增：民宿环境实拍照片 -->
+    <div>
+      <h3 class="font-shufa text-xl text-center mb-5 text-gray-700">🏡 田园栖居 · 实景美宿</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="rounded-xl overflow-hidden shadow-md"><img src="https://kimi-web-img.moonshot.cn/img/dimg04.c-ctrip.com/0abd7c3de79b0e988bb06f24b7edbaa36d2b445c.jpg" alt="梯田丘谷民宿夜景" class="w-full h-56 object-cover hover:scale-105 transition duration-500"><div class="p-2 text-center text-sm text-gray-600 bg-white">云海观景露台</div></div>
+        <div class="rounded-xl overflow-hidden shadow-md"><img src="https://kimi-web-img.moonshot.cn/img/dimg04.c-ctrip.com/1e644e2d2d675640b0ac17fcdff9288af3e54b07.jpg" alt="梯田环绕的客房" class="w-full h-56 object-cover hover:scale-105 transition duration-500"><div class="p-2 text-center text-sm text-gray-600 bg-white">稻田景观客房</div></div>
+        <div class="rounded-xl overflow-hidden shadow-md"><img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/498ca0580dcdbef9fcc18706b77e2a52d17e4414.jpg" alt="苗族长桌宴餐厅" class="w-full h-56 object-cover hover:scale-105 transition duration-500"><div class="p-2 text-center text-sm text-gray-600 bg-white">梯田稻香餐厅</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 7. 品牌动态 (替换为真实照片提升视觉效果) -->
+<section id="news" class="py-20 bg-scale">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">品牌动态</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600">内容矩阵 · 文化传播 · 最新资讯</p></div>
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- 纪录片卡片：增加真实纪录片风格照片 -->
+      <div class="bg-white p-6 rounded-2xl shadow-lg transition hover:shadow-xl"><h3 class="font-shufa text-2xl mb-4 flex items-center gap-2"><i class="fa fa-play-circle text-rice"></i>《千年共生》纪录片</h3><div class="relative aspect-video rounded-xl overflow-hidden cursor-pointer group"><img src="https://kimi-web-img.moonshot.cn/img/gz.people.com.cn/8a380b493d18d5ba941423d60b86623ed6433541.jpg" alt="纪录片预告海报-加榜梯田云雾" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition"><i class="fa fa-play-circle text-white text-6xl drop-shadow-lg group-hover:scale-110 transition"></i></div></div><p class="mt-3 text-center text-gray-500">即将上线 · 稻渔千年史诗</p></div>
+      <!-- IP形象卡片：替换为真实可爱鱼照片+文创展示 -->
+      <div class="bg-white p-6 rounded-2xl shadow-lg"><h3 class="font-shufa text-2xl mb-4 flex items-center gap-2"><i class="fa fa-smile-o text-rice"></i>IP形象：稻花鱼宝宝</h3><div class="aspect-video rounded-xl overflow-hidden bg-amber-50 flex items-center justify-center border-2 border-rice/30 relative"><img src="https://kimi-web-img.moonshot.cn/img/pica.zhimg.com/faab0c9aae4f89d42b39b604fab836428c257077.jpg" alt="稻花鱼IP形象灵感" class="w-full h-full object-cover"><div class="absolute pointer-events-none text-center w-full bg-white/70 backdrop-blur-sm p-2 bottom-0"><p class="text-rice font-bold">「鱼宝」IP周边即将发布</p></div></div><div class="mt-3 text-center text-gray-600">萌趣文创 · 苗族鱼纹融合设计</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wave my-2"></div>
+
+<!-- 8. 合作联系 -->
+<section id="contact" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="font-shufa text-4xl text-indigo">合作联系</h2><div class="divider-wave mx-auto mt-3"></div><p class="text-gray-600">携手共赢 · 共创未来</p></div>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-scale p-6 rounded-2xl text-center card-hover"><i class="fa fa-handshake-o text-rice text-3xl mb-4"></i><h3 class="font-shufa text-lg mb-1">渠道合作</h3><p class="text-sm text-gray-500">旅行社、研学机构、企业集采</p></div>
+      <div class="bg-scale p-6 rounded-2xl text-center card-hover"><i class="fa fa-copyright text-rice text-3xl mb-4"></i><h3 class="font-shufa text-lg mb-1">品牌联名</h3><p class="text-sm text-gray-500">高端品牌、文创跨界合作</p></div>
+      <div class="bg-scale p-6 rounded-2xl text-center card-hover"><i class="fa fa-university text-rice text-3xl mb-4"></i><h3 class="font-shufa text-lg mb-1">学术研究</h3><p class="text-sm text-gray-500">科研项目、政策课题合作</p></div>
+      <div class="bg-scale p-6 rounded-2xl text-center card-hover"><i class="fa fa-lightbulb-o text-rice text-3xl mb-4"></i><h3 class="font-shufa text-lg mb-1">技术输出</h3><p class="text-sm text-gray-500">智慧农业解决方案</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 底部 Footer -->
+<footer class="bg-indigo text-white pt-14 pb-6">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div><h3 class="font-shufa text-2xl mb-3">贵州稻花鱼田</h3><p class="text-gray-300 text-sm">千年共生·智慧传承</p><div class="flex gap-3 mt-4"><i class="fa fa-wechat text-xl"></i><i class="fa fa-weibo text-xl"></i><i class="fa fa-twitter text-xl"></i></div></div>
+      <div><h4 class="text-lg font-bold mb-4">快捷导航</h4><ul class="space-y-2 text-gray-300 text-sm"><li><a href="#about" class="hover:text-rice transition">关于我们</a></li><li><a href="#tech">智慧农业</a></li><li><a href="#shop">产品商城</a></li><li><a href="#travel">文旅体验</a></li></ul></div>
+      <div><h4 class="text-lg font-bold mb-4">联系方式</h4><ul class="space-y-2 text-gray-300 text-sm"><li>📞 400-123-4567</li><li>📧 guizhou@fishrice.com</li><li>📍 贵州省黔东南州从江县</li></ul></div>
+      <div><h4 class="text-lg font-bold mb-4">关注官方公众号</h4><div class="w-28 h-28 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm"><i class="fa fa-qrcode text-4xl text-white/80"></i></div></div>
+    </div>
+    <div class="border-t border-white/20 pt-6 flex flex-wrap justify-between items-center text-sm text-white/60"><span>© 2025 贵州稻花鱼田智慧生态农业 | 黔ICP备12345678号</span><span>乡村振兴示范项目 | 技术支持：生态大数据中心</span></div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // 导航栏滚动样式
+    const navbar = document.getElementById('navbar');
+    const logoText = document.getElementById('logoText');
+    const navLinks = document.querySelectorAll('#navLinks a');
+    const menuBtnIcon = document.querySelector('#menuBtn i');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-white/90', 'bg-blur', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+        logoText.classList.add('text-gray-800');
+        logoText.classList.remove('text-white');
+        navLinks.forEach(link => { link.classList.add('text-gray-700'); link.classList.remove('text-white'); });
+        if(menuBtnIcon) menuBtnIcon.style.color = '#1F2937';
+      } else {
+        navbar.classList.remove('bg-white/90', 'bg-blur', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+        logoText.classList.remove('text-gray-800');
+        logoText.classList.add('text-white');
+        navLinks.forEach(link => { link.classList.remove('text-gray-700'); link.classList.add('text-white'); });
+        if(menuBtnIcon) menuBtnIcon.style.color = 'white';
+      }
+    });
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if(targetId === "#") return;
+        const target = document.querySelector(targetId);
+        if(target) { window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
+        if(!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+      });
+    });
+    const counters = document.querySelectorAll('.stat-number');
+    const animateNumber = (el) => {
+      const target = parseInt(el.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 50;
+      const updateCounter = () => {
+        current += increment;
+        if(current < target) { el.innerText = Math.ceil(current); requestAnimationFrame(updateCounter); } 
+        else { el.innerText = target; }
+      };
+      updateCounter();
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting) { animateNumber(entry.target); observer.unobserve(entry.target); } });
+    }, { threshold: 0.3 });
+    counters.forEach(counter => observer.observe(counter));
+    const ctx = document.getElementById('dataChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line', data: { labels: ['1月', '3月', '5月', '7月', '9月', '11月'], datasets: [{ label: '水温(℃)', data: [12,18,24,28,22,16], borderColor: '#4C8C4A', backgroundColor: 'rgba(76,140,74,0.05)', borderWidth: 3, pointBackgroundColor: '#4C8C4A', tension: 0.3, fill: true },{ label: '溶氧量(mg/L)', data: [6.2,7.1,5.8,5.2,6.6,7.4], borderColor: '#1E3A5F', borderWidth: 3, pointBackgroundColor: '#1E3A5F', tension: 0.3 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' }, tooltip: { mode: 'index' } } }
+    });
+  })();
+</script>
+</body>
+</html>
